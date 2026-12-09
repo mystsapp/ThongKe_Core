@@ -92,7 +92,7 @@
                             <th>Số khách</th>
                             <th>Tổng tiền</th>
                             <th>Doanh số</th>
-
+                            <th id="thDoanhthu" hidden="@(ViewBag.khoi != "ND")">Doanh thu</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -100,6 +100,7 @@
                         {
                             @foreach (var item in Model.DoanthuQuayNgayBans)
                             {
+                                var doanhthu = (item.Doanhthu.HasValue ? item.Doanhthu.Value : 0) * 9 / 10;
                                 <tr>
                                     <td>
 
@@ -119,7 +120,7 @@
                                     <td>@Html.DisplayFor(m => item.Sokhach)</td>
                                     <td>@Html.Raw(item.Doanhso.Value.ToString("N0"))</td>
                                     <td>@Html.Raw(item.Doanhthu.Value.ToString("N0"))</td>
-
+                                    <td class="tdDoanhThu" hidden="@(ViewBag.khoi != "ND")">@Html.Raw(doanhthu.ToString("N0"))</td>
                                 </tr>
                             }
                         }
@@ -155,6 +156,19 @@
             "info": true,
             "autoWidth": false,
         });
+
+        $('#ddlKhoi').change(function () {
+            $('#btnSearch').click();
+            var khoi = $(this).val();
+            if(khoi !== 'ND'){
+                $('#thDoanhthu').hide();
+                $('.tdDoanhthu').hide();
+            }
+            else{
+                $('#thDoanhthu').show();
+                $('.tdDoanhthu').show();
+            }
+        })
     </script>
 
     @*<script src="~/Admin/QuayTheoNgayBan/quayTheoNgayBanController.js"></script>*@
